@@ -3,7 +3,20 @@ import XAxis from './xAxis';
 import YAxis from './yAxis';
 
 function ScatterPlot(props){
-    const { offsetX, offsetY, data, xScale, yScale, height, width } = props;
+    const {
+        offsetX,
+        offsetY,
+        data,
+        xScale,
+        yScale,
+        height,
+        width,
+        selectedStation,
+        setSelectedStation,
+        setTooltipX,
+        setTooltipY,
+        setTooltipDatum
+    } = props;
     //task1: transform the <g> with the offsets so that the barchart can show properly 
     //task2: import the components needed and uncomment the components in the return 
     return (
@@ -14,6 +27,11 @@ function ScatterPlot(props){
                 yScale={yScale}
                 height={height}
                 width={width}
+                selectedStation={selectedStation}
+                setSelectedStation={setSelectedStation}
+                setTooltipX={setTooltipX}
+                setTooltipY={setTooltipY}
+                setTooltipDatum={setTooltipDatum}
             />
             <YAxis
                 yScale={yScale}

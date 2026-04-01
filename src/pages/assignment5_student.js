@@ -30,6 +30,11 @@ const Charts = () => {
     const [month, setMonth] = React.useState('4');
     //Q1.5 define hooks to link the points and bars
     //Notes: you should define the hooks at the beginning of the component; a hook cannot be defined after the if ... else... statement;
+    const [selectedStation, setSelectedStation] = React.useState(null);
+    // Q1.6 tooltip position and data
+    const [tooltipX, setTooltipX] = React.useState(null);
+    const [tooltipY, setTooltipY] = React.useState(null);
+    const [tooltipDatum, setTooltipDatum] = React.useState(null);
    
     const dataAll = useData(csvUrl);
     if (!dataAll) {
@@ -83,22 +88,40 @@ const Charts = () => {
             <Row className='justify-content-md-center'>
                 <Col>
                     <svg width={WIDTH} height={HEIGHT}>
-                        <ScatterPlot offsetX={margin.left} offsetY={margin.top} data={data} xScale={xScaleScatter} yScale={yScaleScatter} 
-                        height={innerHeightScatter} width={innerWidth}/>
+                        <ScatterPlot
+                            offsetX={margin.left}
+                            offsetY={margin.top}
+                            data={data}
+                            xScale={xScaleScatter}
+                            yScale={yScaleScatter}
+                            height={innerHeightScatter}
+                            width={innerWidth}
+                            selectedStation={selectedStation}
+                            setSelectedStation={setSelectedStation}
+                            setTooltipX={setTooltipX}
+                            setTooltipY={setTooltipY}
+                            setTooltipDatum={setTooltipDatum}
+                        />
                     </svg>
                 </Col>
                 <Col>
                     <svg width={WIDTH} height={HEIGHT}>
-                        <BarChart offsetX={margin.left} offsetY={margin.top} data={data} xScale={xScaleBar} 
-                        yScale={yScaleBar} height={innerHeightBar} width={innerWidth}/>
+                        <BarChart
+                            offsetX={margin.left}
+                            offsetY={margin.top}
+                            data={data}
+                            xScale={xScaleBar}
+                            yScale={yScaleBar}
+                            height={innerHeightBar}
+                            width={innerWidth}
+                            selectedStation={selectedStation}
+                            setSelectedStation={setSelectedStation}
+                        />
                     </svg>
                 </Col>
             </Row>
-            {/* Q1.6: add the Tooltip 
-            1. you should get the selected pointed first and pass it to the <Tooltip />
-            2. you should define the hooks for X and Y coordinates of the tooltip; 
-            3. to get the position of the mouse event, you can use event.pageX and event.pageY;
-            */}
+            {/* Q1.6: Tooltip outside SVG */}
+            <Tooltip d={tooltipDatum} x={tooltipX} y={tooltipY} />
         </Container>
     )   
 }
